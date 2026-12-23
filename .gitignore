@@ -1,0 +1,17 @@
+# Build output
+.build/
+*.app/
+
+# macOS
+.DS_Store
+._*
+
+# Xcode
+*.xcuserstate
+xcuserdata/
+DerivedData/
+
+# Editor
+.vscode/
+.idea/
+*.swp
