@@ -137,7 +137,6 @@ final class SystemMonitor {
 
         let ps = pageSize
         let active = UInt64(stats.active_count) * ps
-        let inactive = UInt64(stats.inactive_count) * ps
         let wired = UInt64(stats.wire_count) * ps
         let compressed = UInt64(stats.compressor_page_count) * ps
         let purgeable = UInt64(stats.purgeable_count) * ps
@@ -145,8 +144,10 @@ final class SystemMonitor {
         let free = UInt64(stats.free_count) * ps
 
         let total = physicalMemory()
-        // App memory = active + inactive minus purgeable/speculative share, a common approximation.
-        let app = active + inactive
+        // Match Activity Monitor's accounting: App memory is the active
+        // (recently used) footprint only. Inactive pages are reclaimable and
+        // counting them here inflates the figure considerably.
+        let app = active
         let cached = purgeable + speculative
         let used = app + wired + compressed
 
